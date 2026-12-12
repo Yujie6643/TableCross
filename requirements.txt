@@ -1,0 +1,19 @@
+# Selected MiniCPM dependencies from the original project environment.
+# Install a matching CUDA build of PyTorch before installing this file.
+torch==2.1.2
+transformers==4.34.1
+tokenizers==0.14.1
+accelerate==0.21.0
+deepspeed==0.10.3
+datasets==2.15.0
+peft==0.3.0
+sentencepiece==0.1.97
+huggingface-hub>=0.18,<0.19
+pyarrow>=8,<21
+pydantic<2
+protobuf
+psutil
+tqdm
+openpyxl
+einops
+-r eval_scripts/requirements.txt

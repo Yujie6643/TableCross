@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+export ROOT_DIR=${ROOT_DIR:-$(cd "${SCRIPT_DIR}/.." && pwd)}
+export DATASETS=${DATASETS:-hitab} EXPERIMENT_PROFILE=ss2d
+export OUTPUT_ROOT=${OUTPUT_ROOT:-${ROOT_DIR}/output/ss2d_original_no_validation}
+export SS2D_EXPERIMENTS=${SS2D_EXPERIMENTS:-ss2d}
+export NUM_TRAIN_EPOCHS=${NUM_TRAIN_EPOCHS:-2}
+export HITAB_GENERATION_VALIDATION=0 VALIDATION_SIZE=0 EVALUATION_STRATEGY=no
+export LOAD_BEST_MODEL_AT_END=False SAVE_STRATEGY=no
+export EARLY_STOPPING_START_STEP=0 EARLY_STOPPING_PATIENCE=0
+# Match the historical original preprocessing; do not inherit geometric ablations.
+export CIRCLE_BETA=0.3 CIRCLE_DISTRIBUTION=column CIRCLE_TOKEN_STEP=0.01
+export CIRCLE_RADIUS=32 CIRCLE_RADIUS_MODE=adaptive CIRCLE_MIN_DISTANCE=1
+export CIRCLE_HEADER_HEIGHT=16 TABLE_HEADER_ROWS=0
+unset CIRCLE_HEADER_RHO CIRCLE_HEADER_RHO_RATIO CIRCLE_SUFFIX_REFERENCE_STEP SINGLE_DATASET_OUTPUT_ROOT
+exec bash "${SCRIPT_DIR}/run_circle_baselines.sh" "$@"

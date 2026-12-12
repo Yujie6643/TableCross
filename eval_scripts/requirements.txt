@@ -1,0 +1,4 @@
+nltk==3.8.1
+rouge-score==0.1.2
+babel==2.16.0
+numpy<2
