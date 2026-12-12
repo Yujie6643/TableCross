@@ -2,15 +2,7 @@
 
 This repository contains the original MiniCPM experiment code for TableCross on HiTab, FeTaQA and ColType. The scripts train a model, generate answers and compute task metrics. This is a code-only release. Supply the pretrained checkpoint and prepared JSON files separately.
 
-## Model
 
-The main setting augments one-based even decoder layers (2, 4, ..., 40) with independent table selective scan branches. Each branch pools the tokens of each cell, scans the grid in forward and reverse row-major and column-major order, aligns and sums the outputs, and broadcasts the resulting features back to the corresponding tokens. Causal attention and the table branch share the normalized input. A learnable scalar per selected layer scales the table update. Training uses answer-only cross-entropy.
-
-| Dataset key | Metric used for comparison | Initial residual scale |
-|---|---|---:|
-| hitab | Accuracy | 0.001 |
-| fetaqa | ROUGE-1 | 0.001 |
-| col_type | Precision | 0.01 |
 
 ## Environment
 
@@ -22,8 +14,6 @@ conda activate torch212
 # Install the PyTorch 2.1.2 build for your CUDA runtime first.
 python -m pip install -r requirements.txt
 ```
-
-For accelerated scanning, install a compatible mamba-ssm build exposing selective_scan_cuda and mamba_ssm.ops.selective_scan_interface. The default SS2D_BACKEND=auto falls back to the PyTorch reference scan when the extension is unavailable. Use SS2D_BACKEND=cuda to require the extension or SS2D_BACKEND=reference for debugging. The matched FFN wrapper explicitly activates the torch212 Conda environment.
 
 ## Local files
 
