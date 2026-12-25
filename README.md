@@ -1,4 +1,4 @@
-# TableCross on MiniCPM
+# TableCross 
 
 This repository contains the original MiniCPM experiment code for TableCross on HiTab, FeTaQA and ColType. The scripts train a model, generate answers and compute task metrics. This is a code-only release. Supply the pretrained checkpoint and prepared JSON files separately.
 
